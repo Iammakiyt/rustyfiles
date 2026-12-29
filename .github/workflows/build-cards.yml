@@ -1,0 +1,14 @@
+name: Build one-column Cards
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: cargo build --release --locked -p rf-app -p rf-dialog
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustyfiles-cards
+          path: target/release/*.exe
+          if-no-files-found: error

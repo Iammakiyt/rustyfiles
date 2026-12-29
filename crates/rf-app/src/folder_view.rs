@@ -7548,6 +7548,11 @@ impl FolderView {
     }
     /// How many tiles the Grid puts in a row at the width the list has now.
     fn grid_cols_now(&self) -> usize {
+                // Cards: one per row, like Explorer's Content view.
+        if self.grid_style == GridStyle::Cards {
+            return 1;
+        }
+
         (((self.content_width - px(12.)) / (self.grid_tile_w() + GRID_GAP)).floor() as usize).max(1)
     }
     fn grid_row_h(&self) -> Pixels {
